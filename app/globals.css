@@ -121,6 +121,8 @@ a { color: var(--blue); text-underline-offset: 0.18em; }
 .steps h3 { font-size: 1rem; }
 .steps p { color: var(--muted); margin: 0.2rem 0 0; }
 .simple-page { padding-block: 3rem; }
+.auth-form { margin-bottom: 0.75rem; }
+.auth-form button { border: 0; cursor: pointer; font: inherit; font-weight: 700; }
 
 @media (max-width: 50rem) {
   .hero, .how-it-works { grid-template-columns: minmax(0, 1fr); }
