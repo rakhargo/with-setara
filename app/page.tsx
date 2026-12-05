@@ -1,9 +1,13 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { getActiveJobs } from '@/lib/catalog';
 import ceramicWorkshop from '../public/foto/belajar-keramik.webp';
 import officeTeam from '../public/foto/tim-di-kantor.webp';
+import JobList from './lowongan/job-list';
 
-export default function Home() {
+export default async function Home() {
+  const { data: jobs } = await getActiveJobs(3);
+
   return (
     <div className="container home">
       <section className="hero">
@@ -24,6 +28,15 @@ export default function Home() {
           />
         </div>
       </section>
+      {!!jobs?.length && (
+        <section className="home-jobs" aria-labelledby="lowongan-terbaru">
+          <div className="section-heading">
+            <h2 id="lowongan-terbaru">Lowongan terbaru</h2>
+            <Link className="text-link" href="/lowongan">Lihat semua lowongan</Link>
+          </div>
+          <JobList jobs={jobs} />
+        </section>
+      )}
       <section className="how-it-works" id="cara-kerja" aria-labelledby="judul-cara-kerja">
         <div className="how-photo">
           <Image

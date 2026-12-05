@@ -30,4 +30,8 @@ insert into private.admin_members (user_id) values ('UUID_PENGGUNA_AUTH');
 
 Berkas lamaran disimpan di bucket privat `application-documents` di bawah direktori `<user-id>/`. Kebijakan awal mendukung PDF sampai 6 MiB. Foto situs disimpan di `site-photos` dan hanya foto dengan metadata terbit yang tersedia untuk publik. Perubahan skema yang sudah diterapkan dikoreksi dengan migrasi baru agar riwayatnya tetap bisa diulang.
 
+## Publikasi lowongan
+
+Masuk dengan akun admin, lalu buka **Panel admin** dari halaman akun. Tambahkan perusahaan dan pilih **Tampilkan di direktori perusahaan**. Buat draf lowongan, isi tautan pengumuman posisi, lalu buka **Periksa sumber** sebelum mengonfirmasi dan menerbitkan. Uji hasilnya di browser tanpa login melalui halaman **Lowongan**. Lowongan yang ditutup atau melewati tenggat masih memiliki detail dengan status **Ditutup**. Arsip tersedia dari panel admin.
+
 Lihat [PRD](docs/PRD.md) dan [iterasi development](plans/setara-development-iterations.md) untuk cakupan proyek.

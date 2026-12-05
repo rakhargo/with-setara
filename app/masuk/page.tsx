@@ -12,6 +12,7 @@ export default async function MasukPage({ searchParams }: PageProps<'/masuk'>) {
   const supabase = config ? await createSupabaseServerClient(config) : null;
   const auth = supabase ? await supabase.auth.getClaims() : null;
   const signedIn = Boolean(auth?.data?.claims.sub);
+  const admin = signedIn && supabase ? await supabase.rpc('is_setara_admin') : null;
 
   return (
     <section className="container simple-page">
@@ -21,6 +22,7 @@ export default async function MasukPage({ searchParams }: PageProps<'/masuk'>) {
       {signedIn ? (
         <>
           <p>Kamu sudah masuk ke SETARA.</p>
+          {admin?.data && <p><Link className="text-link" href="/admin">Buka panel admin</Link></p>}
           <form className="auth-form" action={keluar}>
             <button className="button" type="submit">Keluar</button>
           </form>
