@@ -37,7 +37,7 @@ Kedua prototipe mengangkat lowongan inklusif, memakai pencarian sebagai pintu ma
 ## Desain dan aksesibilitas
 
 - Gunakan `#0072B2` untuk aksi utama dan elemen header, `#E69F00` sebagai aksen dengan teks gelap, `#009E73` untuk status sukses, `#1B1F23` untuk teks, dan `#F5F7FA` sebagai warna latar. Padukan Lexend SemiBold atau Bold untuk judul dengan Atkinson Hyperlegible Regular atau Bold untuk isi. Gunakan bahasa Indonesia yang akrab dan sopan.
-- Pasang logo SETARA dari `IMG_0892.JPG.jpeg`. Gunakan versi transparan jika tim menyediakannya. Pilih foto asli dari folder yang dibagikan Tata untuk beranda dan bagian Cara Kerja, dengan alt text yang menjelaskan isi foto. [Folder foto BISDIG — SETARA](https://drive.google.com/drive/folders/16AvoOWIw85VCRNMXquUIMFSY65z9WQfK)
+- Pasang logo SETARA dari `public/setara-logo.jpeg`. Gunakan versi transparan jika tim menyediakannya. Pilih foto asli dari folder yang dibagikan Tata untuk beranda dan bagian Cara Kerja, dengan alt text yang menjelaskan isi foto. [Folder foto BISDIG — SETARA](https://drive.google.com/drive/folders/16AvoOWIw85VCRNMXquUIMFSY65z9WQfK)
 - Pastikan cari, filter, simpan, masuk, dan menuju sumber bisa dilakukan lewat keyboard. Pakai label formulir yang terlihat, fokus yang jelas, tautan lewati navigasi, ukuran teks yang bisa diperbesar, dan pesan status yang terbaca. Sampaikan status melalui teks dan warna. Periksa kontras sesuai WCAG 2.2 AA dan alur di layar HP. [WCAG 2.2](https://www.w3.org/TR/WCAG22/)
 
 ## Data dan hak akses
