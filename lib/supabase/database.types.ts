@@ -182,6 +182,13 @@ export type Database = {
             foreignKeyName: "saved_jobs_job_id_fkey"
             columns: ["job_id"]
             isOneToOne: false
+            referencedRelation: "active_jobs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "saved_jobs_job_id_fkey"
+            columns: ["job_id"]
+            isOneToOne: false
             referencedRelation: "jobs"
             referencedColumns: ["id"]
           },
@@ -217,10 +224,90 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      active_jobs: {
+        Row: {
+          accessibility_features: string[] | null
+          category: string | null
+          closes_at: string | null
+          company_name: string | null
+          company_slug: string | null
+          disability_types: string[] | null
+          id: string | null
+          location: string | null
+          published_at: string | null
+          slug: string | null
+          title: string | null
+          work_type: string | null
+        }
+        ComputedFields: never
+        Relationships: []
+      }
     }
     Functions: {
+      catalog_filter_options: {
+        Args: { catalog: string }
+        Returns: {
+          filter_name: string
+          filter_value: string
+        }[]
+      }
       is_setara_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      search_active_jobs: {
+        Args: {
+          filter_accessibility?: string
+          filter_category?: string
+          filter_company?: string
+          filter_disability?: string
+          filter_location?: string
+          filter_work_type?: string
+          keyword?: string
+        }
+        Returns: {
+          accessibility_features: string[] | null
+          category: string | null
+          closes_at: string | null
+          company_name: string | null
+          company_slug: string | null
+          disability_types: string[] | null
+          id: string | null
+          location: string | null
+          published_at: string | null
+          slug: string | null
+          title: string | null
+          work_type: string | null
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "active_jobs"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
+      search_published_companies: {
+        Args: {
+          filter_location?: string
+          filter_sector?: string
+          keyword?: string
+        }
+        Returns: {
+          created_at: string
+          description: string | null
+          id: string
+          is_published: boolean
+          is_verified_partner: boolean
+          location: string | null
+          name: string
+          sector: string | null
+          slug: string
+          website_url: string | null
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "companies"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
     }
     Enums: {
       job_status: "draft" | "published" | "closed" | "archived"

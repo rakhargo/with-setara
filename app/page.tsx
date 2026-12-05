@@ -1,12 +1,14 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { getActiveJobs } from '@/lib/catalog';
+import { getActiveJobs, getCatalogFilters } from '@/lib/catalog';
+import { initialSearch, jobFilters } from '@/lib/catalog-search';
 import ceramicWorkshop from '../public/foto/belajar-keramik.webp';
 import officeTeam from '../public/foto/tim-di-kantor.webp';
 import JobList from './lowongan/job-list';
+import { FilterSelect } from './catalog-controls';
 
 export default async function Home() {
-  const { data: jobs } = await getActiveJobs(3);
+  const [{ data: jobs }, options] = await Promise.all([getActiveJobs(initialSearch, 3), getCatalogFilters('jobs')]);
 
   return (
     <div className="container home">
@@ -14,10 +16,17 @@ export default async function Home() {
         <div className="hero-content">
           <h1>Temukan peluang kerja yang <em>setara.</em></h1>
           <p>Jelajahi lowongan inklusif untuk penyandang disabilitas dan temukan informasi aksesibilitas sebelum melamar.</p>
-          <div className="hero-actions">
-            <Link className="button" href="/lowongan">Jelajahi lowongan <span aria-hidden="true">→</span></Link>
-            <a className="text-link" href="#cara-kerja">Cara kerja</a>
-          </div>
+          <form className="hero-search" action="/lowongan" method="get" aria-label="Cari lowongan">
+            <label className="catalog-field">
+              <span>Posisi atau perusahaan</span>
+              <input type="search" name="q" maxLength={120} />
+            </label>
+            {!!options.lokasi?.length && <FilterSelect definition={jobFilters[0]} values={options.lokasi} />}
+            <div className="hero-actions">
+              <button className="button" type="submit">Cari lowongan <span aria-hidden="true">→</span></button>
+              <a className="text-link" href="#cara-kerja">Cara kerja</a>
+            </div>
+          </form>
         </div>
         <div className="hero-photo">
           <Image

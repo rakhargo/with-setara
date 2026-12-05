@@ -49,6 +49,7 @@ function finish(notice: string, section: string, slug?: string): never {
   revalidatePath('/');
   revalidatePath('/lowongan');
   revalidatePath('/perusahaan');
+  revalidatePath('/perusahaan/[slug]', 'page');
   if (slug) revalidatePath(`/lowongan/${slug}`);
   redirect(`/admin?notice=${notice}#${section}`);
 }

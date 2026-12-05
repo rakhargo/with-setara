@@ -26,7 +26,7 @@ export default async function JobDetailPage({ params }: PageProps<'/lowongan/[sl
       <Link className="text-link" href="/lowongan">Kembali ke lowongan</Link>
       <div className="job-detail-layout">
         <div className="job-detail">
-          <p className="catalog-company">{job.companies.name}</p>
+          <p className="catalog-company"><Link href={`/perusahaan/${job.companies.slug}`}>{job.companies.name}</Link></p>
           <h1>{job.title}</h1>
           {summary && <p>{summary}</p>}
           {job.description && <section><h2>Deskripsi</h2><p>{job.description}</p></section>}

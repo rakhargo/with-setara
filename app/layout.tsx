@@ -12,6 +12,7 @@ import SiteNavigation from './site-navigation';
 export const metadata: Metadata = {
   title: { default: 'SETARA', template: '%s | SETARA' },
   description: 'Cari lowongan kerja inklusif untuk penyandang disabilitas.',
+  icons: { icon: { url: '/setara-logo.jpeg', type: 'image/jpeg' } },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
