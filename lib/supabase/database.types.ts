@@ -103,6 +103,7 @@ export type Database = {
           source_checked_at: string | null
           source_name: string
           source_url: string
+          source_url_key: string
           status: Database["public"]["Enums"]["job_status"]
           title: string
           work_type: string | null
@@ -125,6 +126,7 @@ export type Database = {
           source_checked_at?: string | null
           source_name: string
           source_url: string
+          source_url_key?: never
           status?: Database["public"]["Enums"]["job_status"]
           title: string
           work_type?: string | null
@@ -146,6 +148,7 @@ export type Database = {
           source_checked_at?: string | null
           source_name?: string
           source_url?: string
+          source_url_key?: never
           status?: Database["public"]["Enums"]["job_status"]
           title?: string
           work_type?: string | null
@@ -251,6 +254,12 @@ export type Database = {
           filter_value: string
         }[]
       }
+      existing_job_source_keys: {
+        Args: { keys: string[] }
+        Returns: {
+          source_url_key: string
+        }[]
+      }
       is_setara_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       search_active_jobs: {
         Args: {
@@ -307,6 +316,10 @@ export type Database = {
           isOneToOne: false
           isSetofReturn: true
         }
+      }
+      set_site_photo_visibility: {
+        Args: { make_public: boolean; photo_id: string }
+        Returns: boolean
       }
     }
     Enums: {

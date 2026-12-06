@@ -31,5 +31,7 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/', '/lowongan/:path*', '/perusahaan/:path*', '/masuk', '/admin/:path*', '/berkas-lamaran/:path*', '/tersimpan/:path*'],
+  matcher: ['/', '/lowongan/:path*', '/perusahaan/:path*', '/masuk', '/admin/:path*', '/berkas-lamaran/:path*', '/tersimpan/:path*',
+    { source: '/foto-situs/:id', has: [{ type: 'query', key: 'pratinjau', value: '1' }] },
+  ],
 };

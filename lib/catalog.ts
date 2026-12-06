@@ -3,7 +3,7 @@ import { companyFilters, type FilterOptions, initialSearch, jobFilters, pageSize
 import { getSupabaseConfig } from './supabase/config';
 import type { Database } from './supabase/database.types';
 
-function createCatalogClient() {
+export function createCatalogClient() {
   const config = getSupabaseConfig();
   if (!config) return null;
 
@@ -11,6 +11,13 @@ function createCatalogClient() {
     auth: { persistSession: false, autoRefreshToken: false },
     global: { fetch: (input, options) => fetch(input, { ...options, cache: 'no-store' }) },
   });
+}
+
+export async function getPublishedSitePhotos() {
+  const client = createCatalogClient();
+  if (!client) return [];
+  const { data } = await client.from('site_photos').select('id,alt_text,placement').eq('is_published', true);
+  return data ?? [];
 }
 
 export async function getActiveJobs(search: Search = initialSearch, limit = pageSize, company?: string) {

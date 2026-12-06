@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { getActiveJobs, getCatalogFilters } from '@/lib/catalog';
+import { getActiveJobs, getCatalogFilters, getPublishedSitePhotos } from '@/lib/catalog';
 import { initialSearch, jobFilters } from '@/lib/catalog-search';
 import ceramicWorkshop from '../public/foto/belajar-keramik.webp';
 import officeTeam from '../public/foto/tim-di-kantor.webp';
@@ -8,7 +8,9 @@ import JobList from './lowongan/job-list';
 import { FilterSelect } from './catalog-controls';
 
 export default async function Home() {
-  const [{ data: jobs }, options] = await Promise.all([getActiveJobs(initialSearch, 3), getCatalogFilters('jobs')]);
+  const [{ data: jobs }, options, photos] = await Promise.all([getActiveJobs(initialSearch, 3), getCatalogFilters('jobs'), getPublishedSitePhotos()]);
+  const hero = photos.find((photo) => photo.placement === 'home_hero');
+  const how = photos.find((photo) => photo.placement === 'how_it_works');
 
   return (
     <div className="container home">
@@ -30,8 +32,10 @@ export default async function Home() {
         </div>
         <div className="hero-photo">
           <Image
-            src={officeTeam}
-            alt="Empat rekan berdiskusi di kantor, salah satunya menggunakan kursi roda."
+            src={hero ? `/foto-situs/${hero.id}` : officeTeam}
+            alt={hero?.alt_text ?? 'Empat rekan berdiskusi di kantor, salah satunya menggunakan kursi roda.'}
+            fill
+            unoptimized={Boolean(hero)}
             sizes="(max-width: 800px) calc(100vw - 64px), (max-width: 1200px) 46vw, 530px"
             loading="eager"
           />
@@ -49,8 +53,10 @@ export default async function Home() {
       <section className="how-it-works" id="cara-kerja" aria-labelledby="judul-cara-kerja">
         <div className="how-photo">
           <Image
-            src={ceramicWorkshop}
-            alt="Dua orang membentuk tanah liat di sebuah lokakarya."
+            src={how ? `/foto-situs/${how.id}` : ceramicWorkshop}
+            alt={how?.alt_text ?? 'Dua orang membentuk tanah liat di sebuah lokakarya.'}
+            fill
+            unoptimized={Boolean(how)}
             sizes="(max-width: 800px) calc(100vw - 32px), 360px"
           />
         </div>

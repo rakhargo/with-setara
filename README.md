@@ -34,6 +34,12 @@ Berkas lamaran disimpan di bucket privat `application-documents` di bawah direkt
 
 Masuk dengan akun admin, lalu buka **Panel admin** dari halaman akun. Tambahkan perusahaan dan pilih **Tampilkan di direktori perusahaan**. Buat draf lowongan, isi tautan pengumuman posisi, lalu buka **Periksa sumber** sebelum mengonfirmasi dan menerbitkan. Uji hasilnya di browser tanpa login melalui halaman **Lowongan**. Lowongan yang ditutup atau melewati tenggat masih memiliki detail dengan status **Ditutup**. Arsip tersedia dari panel admin.
 
+## Pengelolaan konten admin
+
+Buka **Impor CSV**, unduh template, dan isi nama atau slug perusahaan yang sudah terdaftar. Pratinjau menampilkan baris valid, baris yang perlu diperbaiki, dan tautan duplikat. Saat dikonfirmasi, baris valid masuk sebagai draf di bagian **Lowongan** untuk diperiksa dan diterbitkan.
+
+Di **Foto situs**, unggah JPG, PNG, atau WebP hingga 3 MiB, tulis deskripsi foto, lalu pilih area **Beranda** atau **Cara kerja**. Periksa draf sebelum menayangkannya. Hanya satu foto unggahan yang tayang per area. Jika belum ada foto unggahan yang tayang, area itu memakai foto bawaan.
+
 ## Akun dan berkas lamaran
 
 Masuk dengan Google untuk menyimpan lowongan aktif dan membuka daftar **Lowongan tersimpan** dari halaman akun. Di **Berkas lamaran**, unggah PDF hingga 6 MiB, lalu unduh atau hapus berkas dari akun pemiliknya. Gunakan akun yang sama untuk mengakses simpanan dari perangkat lain. Untuk melamar, unduh PDF dan lampirkan di formulir situs sumber.
