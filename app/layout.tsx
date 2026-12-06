@@ -5,7 +5,7 @@ import './globals.css';
 
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/app/loading-link';
 import type { ReactNode } from 'react';
 import { getAccount } from '@/lib/supabase/account';
 import SiteNavigation from './site-navigation';

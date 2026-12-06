@@ -1,13 +1,21 @@
 import Image from 'next/image';
-import Link from 'next/link';
+import Form from 'next/form';
+import Link from '@/app/loading-link';
+import { Suspense } from 'react';
 import { getActiveJobs, getCatalogFilters, getPublishedSitePhotos } from '@/lib/catalog';
 import { initialSearch, jobFilters } from '@/lib/catalog-search';
 import ceramicWorkshop from '../public/foto/belajar-keramik.webp';
 import officeTeam from '../public/foto/tim-di-kantor.webp';
 import JobList from './lowongan/job-list';
 import { FilterSelect } from './catalog-controls';
+import { LoadingIndicator } from './loading-indicator';
+import SubmitButton from './submit-button';
 
-export default async function Home() {
+export default function Home() {
+  return <Suspense fallback={<div className="container home"><LoadingIndicator label="Memuat beranda SETARA…" cards /></div>}><HomeContent /></Suspense>;
+}
+
+async function HomeContent() {
   const [{ data: jobs }, options, photos] = await Promise.all([getActiveJobs(initialSearch, 3), getCatalogFilters('jobs'), getPublishedSitePhotos()]);
   const hero = photos.find((photo) => photo.placement === 'home_hero');
   const how = photos.find((photo) => photo.placement === 'how_it_works');
@@ -18,17 +26,17 @@ export default async function Home() {
         <div className="hero-content">
           <h1>Temukan peluang kerja yang <em>setara.</em></h1>
           <p>Jelajahi lowongan inklusif untuk penyandang disabilitas dan temukan informasi aksesibilitas sebelum melamar.</p>
-          <form className="hero-search" action="/lowongan" method="get" aria-label="Cari lowongan">
+          <Form className="hero-search" action="/lowongan" aria-label="Cari lowongan">
             <label className="catalog-field">
               <span>Posisi atau perusahaan</span>
               <input type="search" name="q" maxLength={120} />
             </label>
             {!!options.lokasi?.length && <FilterSelect definition={jobFilters[0]} values={options.lokasi} />}
             <div className="hero-actions">
-              <button className="button" type="submit">Cari lowongan <span aria-hidden="true">→</span></button>
+              <SubmitButton label={<>Cari lowongan <span aria-hidden="true">→</span></>} pendingLabel="Mencari lowongan…" />
               <a className="text-link" href="#cara-kerja">Cara kerja</a>
             </div>
-          </form>
+          </Form>
         </div>
         <div className="hero-photo">
           <Image

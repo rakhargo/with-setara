@@ -103,6 +103,26 @@ a { color: var(--blue); text-underline-offset: 0.18em; }
 .button { gap: 0.65rem; padding: 0.625rem 1rem; border: 1px solid transparent; border-radius: 0.5rem; background: var(--blue); color: var(--surface); font: 700 1em var(--body); text-decoration: none; cursor: pointer; }
 .button:hover { background: var(--blue-deep); }
 .button:disabled { cursor: wait; opacity: 0.7; }
+.loading-spinner {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 1em;
+  height: 1em;
+  border: 0.13em solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+  vertical-align: -0.1em;
+  animation: loading-spin 0.75s linear infinite;
+}
+.loading-link-spinner { margin-inline-start: 0.35em; }
+.text-link > .loading-spinner { margin-inline-end: 0.4em; }
+.loading-indicator > p { display: flex; align-items: center; gap: 0.5em; color: var(--muted); }
+.loading-card { display: grid; gap: 0.7rem; }
+.loading-card > :where(span) { display: block; width: 65%; height: 0.9rem; border-radius: 0.25rem; background: var(--border); }
+.loading-card > :where(:nth-child(2)) { width: 83%; height: 1.2rem; }
+.loading-card > :where(:last-child) { width: 48%; }
+@keyframes loading-spin { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) { .loading-spinner { animation: none; } }
 .button-outline { background: var(--surface); border-color: var(--blue); color: var(--blue-deep); }
 .button-outline:hover { background: #eaf5fb; }
 .text-link { color: var(--blue-deep); }

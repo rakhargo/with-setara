@@ -2,6 +2,7 @@
 
 import { useRef, useState } from 'react';
 import { csvLimit } from '@/lib/job-csv';
+import PendingButton from '../pending-button';
 import { importJobs } from './import-actions';
 
 const statusLabels = { valid: 'Siap', duplicate: 'Duplikat', invalid: 'Perlu diperbaiki', saved: 'Draf tersimpan', failed: 'Gagal' };
@@ -9,7 +10,8 @@ const statusLabels = { valid: 'Siap', duplicate: 'Duplikat', invalid: 'Perlu dip
 export default function ImportForm() {
   const fileInput = useRef<HTMLInputElement>(null);
   const [result, setResult] = useState<Awaited<ReturnType<typeof importJobs>>>({});
-  const [pending, setPending] = useState(false);
+  const [mode, setMode] = useState<'preview' | 'import' | null>(null);
+  const pending = mode !== null;
   const canConfirm = result.rows?.some((row) => row.status === 'valid');
 
   async function processFile(confirm: boolean) {
@@ -19,7 +21,7 @@ export default function ImportForm() {
       setResult({ error: 'Pilih berkas CSV berukuran maksimal 200 KiB.' });
       return;
     }
-    setPending(true);
+    setMode(confirm ? 'import' : 'preview');
     try {
       const form = new FormData();
       form.set('csv', file);
@@ -27,7 +29,7 @@ export default function ImportForm() {
     } catch {
       setResult({ error: 'CSV belum bisa diproses. Coba lagi.' });
     } finally {
-      setPending(false);
+      setMode(null);
     }
   }
 
@@ -40,12 +42,12 @@ export default function ImportForm() {
         <input id="job-csv" ref={fileInput} type="file" accept=".csv,text/csv" required disabled={pending}
           aria-describedby={result.error ? 'csv-help csv-error' : 'csv-help'} onChange={() => setResult({})} />
         <div className="admin-actions">
-          <button type="submit" className="button button-outline" disabled={pending}>Pratinjau CSV</button>
-          {canConfirm && <button type="button" className="button" disabled={pending} onClick={() => void processFile(true)}>Impor sebagai draf</button>}
+          <PendingButton outline pending={mode === 'preview'} disabled={pending} label="Pratinjau CSV" pendingLabel="Memeriksa CSV…" />
+          {canConfirm && <PendingButton type="button" pending={mode === 'import'} disabled={pending} onClick={() => void processFile(true)} label="Impor sebagai draf" pendingLabel="Mengimpor draf…" />}
         </div>
       </form>
       <p id="csv-error" role="alert">{result.error}</p>
-      <p role="status">{pending ? 'CSV sedang diproses…' : result.imported !== undefined
+      <p role="status">{pending ? '' : result.imported !== undefined
         ? `${result.imported} draf tersimpan.` : result.rows && `Pratinjau ${result.rows.length} baris siap diperiksa.`}</p>
       {result.rows && (
         <ul className="admin-records" aria-label="Hasil per baris CSV">

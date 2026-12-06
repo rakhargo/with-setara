@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/app/loading-link';
 import { redirect } from 'next/navigation';
+import { Suspense } from 'react';
 import { signInHref } from '@/lib/account-navigation';
 import { isPastDeadline } from '@/lib/catalog';
 import { getAccount } from '@/lib/supabase/account';
+import { LoadingIndicator } from '../loading-indicator';
 import SubmitButton from '../submit-button';
 import { removeSavedJob } from './actions';
 import SavedFeedback from './feedback';
@@ -14,6 +16,22 @@ export default async function SavedJobsPage({ searchParams }: PageProps<'/tersim
   const account = await getAccount();
   if (!account) redirect(signInHref('/tersimpan'));
 
+  return (
+    <section className="container simple-page">
+      <Link className="text-link" href="/masuk">Kembali ke akun</Link>
+      <h1>Lowongan tersimpan</h1>
+      <Suspense fallback={<LoadingIndicator label="Memuat lowongan tersimpan…" cards />}>
+        <SavedJobs account={account} searchParams={searchParams} />
+      </Suspense>
+      <Link className="text-link" href="/lowongan">Jelajahi lowongan</Link>
+    </section>
+  );
+}
+
+async function SavedJobs({ account, searchParams }: {
+  account: NonNullable<Awaited<ReturnType<typeof getAccount>>>;
+  searchParams: PageProps<'/tersimpan'>['searchParams'];
+}) {
   const [{ simpanan }, { data, error }] = await Promise.all([
     searchParams,
     account.supabase.from('saved_jobs')
@@ -23,9 +41,7 @@ export default async function SavedJobsPage({ searchParams }: PageProps<'/tersim
   ]);
 
   return (
-    <section className="container simple-page">
-      <Link className="text-link" href="/masuk">Kembali ke akun</Link>
-      <h1>Lowongan tersimpan</h1>
+    <>
       <SavedFeedback status={simpanan} />
       {error ? <p role="alert">Simpanan belum bisa dimuat. Coba muat ulang halaman.</p> : data?.length ? (
         <ul className="catalog-grid">
@@ -42,14 +58,13 @@ export default async function SavedJobsPage({ searchParams }: PageProps<'/tersim
                   </>
                 )}
                 <form action={removeSavedJob.bind(null, job_id, undefined)}>
-                  <SubmitButton outline label={visible ? `Hapus simpanan ${job.title}` : 'Hapus simpanan'} />
+                  <SubmitButton outline label={visible ? `Hapus simpanan ${job.title}` : 'Hapus simpanan'} pendingLabel="Menghapus simpanan…" />
                 </form>
               </li>
             );
           })}
         </ul>
       ) : <p>Kamu belum menyimpan lowongan.</p>}
-      <Link className="text-link" href="/lowongan">Jelajahi lowongan</Link>
-    </section>
+    </>
   );
 }

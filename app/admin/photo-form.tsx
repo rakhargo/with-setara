@@ -2,6 +2,7 @@
 
 import { useActionState } from 'react';
 import { photoLimit, photoSlots } from '@/lib/site-photos';
+import PendingButton from '../pending-button';
 import { uploadPhoto } from './photo-actions';
 
 export default function PhotoForm() {
@@ -31,7 +32,7 @@ export default function PhotoForm() {
       </label>
       {state.error && <p role="alert">{state.error}</p>}
       <p role="status">{state.success}</p>
-      <div><button className="button" type="submit" disabled={pending}>{pending ? 'Mengunggah…' : 'Unggah sebagai draf'}</button></div>
+      <div><PendingButton pending={pending} pendingLabel="Mengunggah foto…" label="Unggah sebagai draf" /></div>
     </form>
   );
 }

@@ -1,5 +1,7 @@
-import Link from 'next/link';
+import Form from 'next/form';
 import { type FilterDefinition, type FilterOptions, pageSize, type Search, searchHref } from '@/lib/catalog-search';
+import Link from './loading-link';
+import SubmitButton from './submit-button';
 
 export function FilterSelect({ definition, values, selected = '' }: {
   definition: FilterDefinition;
@@ -31,7 +33,7 @@ export function CatalogSearchForm({ path, keywordLabel, search, filters, options
   const hasCriteria = search.q || filters.some(({ name }) => Boolean(search[name]));
 
   return (
-    <form className="catalog-form catalog-card" action={path} method="get" aria-label="Pencarian katalog">
+    <Form className="catalog-form catalog-card" action={path} aria-label="Pencarian katalog">
       <label className="catalog-field">
         <span>{keywordLabel}</span>
         <input type="search" name="q" defaultValue={search.q} maxLength={120} />
@@ -44,10 +46,10 @@ export function CatalogSearchForm({ path, keywordLabel, search, filters, options
         </div>
       )}
       <div className="catalog-form-actions">
-        <button className="button" type="submit">Cari</button>
+        <SubmitButton label="Cari" pendingLabel={path === '/lowongan' ? 'Mencari lowongan…' : 'Mencari perusahaan…'} />
         {hasCriteria && <Link className="text-link" href={path}>Reset pencarian</Link>}
       </div>
-    </form>
+    </Form>
   );
 }
 

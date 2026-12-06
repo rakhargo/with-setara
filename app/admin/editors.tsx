@@ -1,6 +1,8 @@
 'use client';
 
-import Link from 'next/link';
+import PendingButton from '../pending-button';
+
+import Link from '@/app/loading-link';
 import { useActionState, useId } from 'react';
 import type { Tables } from '@/lib/supabase/database.types';
 import { type EditorState, saveCompany, saveJob } from './actions';
@@ -55,7 +57,7 @@ export function CompanyEditor({ company }: { company?: Company }) {
       <TextArea label="Deskripsi" name="description" value={values.description} />
       <label className="admin-checkbox"><input type="checkbox" name="is_published" defaultChecked={values.is_published === 'on'} /> Tampilkan di direktori perusahaan</label>
       <div className="admin-actions">
-        <button className="button" type="submit" disabled={pending}>{pending ? 'Menyimpan…' : 'Simpan perusahaan'}</button>
+        <PendingButton pending={pending} pendingLabel="Menyimpan perusahaan…" label="Simpan perusahaan" />
         {company && <Link className="text-link" href="/admin#perusahaan-admin">Batal edit</Link>}
       </div>
     </form>
@@ -119,7 +121,7 @@ export function JobEditor({ job, companies }: { job?: Job; companies: Company[] 
         <label className="admin-checkbox"><input type="checkbox" name="source_reviewed" defaultChecked={values.source_reviewed === 'on'} required /> Saya sudah memeriksa pengumuman asli dan lowongan masih aktif.</label>
       )}
       <div className="admin-actions">
-        <button className="button" type="submit" disabled={pending}>{pending ? 'Menyimpan…' : job?.status === 'published' ? 'Simpan perubahan' : 'Simpan draf'}</button>
+        <PendingButton pending={pending} pendingLabel="Menyimpan lowongan…" label={job?.status === 'published' ? 'Simpan perubahan' : 'Simpan draf'} />
         {job && <Link className="text-link" href="/admin#lowongan-admin">Batal edit</Link>}
       </div>
     </form>

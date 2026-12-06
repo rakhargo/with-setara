@@ -1,8 +1,9 @@
 'use client';
 
 import { useFormStatus } from 'react-dom';
+import PendingButton, { type PendingButtonProps } from './pending-button';
 
-export default function SubmitButton({ label, outline = false }: { label: string; outline?: boolean }) {
+export default function SubmitButton(props: PendingButtonProps) {
   const { pending } = useFormStatus();
-  return <button className={outline ? 'button button-outline' : 'button'} type="submit" disabled={pending}>{pending ? 'Sedang diproses…' : label}</button>;
+  return <PendingButton {...props} pending={pending} />;
 }

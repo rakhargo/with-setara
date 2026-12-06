@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/app/loading-link';
 import { formatDeadline, type getActiveJobs } from '@/lib/catalog';
 
 type Jobs = NonNullable<Awaited<ReturnType<typeof getActiveJobs>>['data']>;

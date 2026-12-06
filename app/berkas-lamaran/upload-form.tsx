@@ -3,6 +3,7 @@
 import { createClient } from '@supabase/supabase-js';
 import { useRef, useState } from 'react';
 import { documentBucket, documentLimit, hasPdfHeader, pdfType } from '@/lib/application-documents';
+import PendingButton from '../pending-button';
 import { finishDocumentUpload, prepareDocumentUpload } from './actions';
 
 let uploadClient: ReturnType<typeof createClient> | undefined;
@@ -75,7 +76,7 @@ export default function UploadForm() {
         aria-invalid={invalid || undefined} aria-describedby={error ? 'pdf-help pdf-error' : 'pdf-help'}
         onChange={() => { setUploaded(null); setInvalid(false); setError(''); setStatus(''); }} />
       <div>
-        <button className="button" type="submit" disabled={pending}>{pending ? 'Menyimpan berkas…' : uploaded ? 'Selesaikan penyimpanan' : 'Unggah PDF'}</button>
+        <PendingButton pending={pending} pendingLabel="Menyimpan berkas…" label={uploaded ? 'Selesaikan penyimpanan' : 'Unggah PDF'} />
       </div>
       <p id="pdf-error" role="alert">{error}</p>
       <p className={status ? 'account-success' : undefined} role="status">{status}</p>

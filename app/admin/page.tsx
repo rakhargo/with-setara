@@ -1,10 +1,13 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/app/loading-link';
 import { redirect } from 'next/navigation';
+import { Suspense } from 'react';
 import { isPastDeadline } from '@/lib/catalog';
 import { isPhotoSlot, photoSlots } from '@/lib/site-photos';
 import { getAdminAccess } from '@/lib/supabase/admin';
 import type { Enums } from '@/lib/supabase/database.types';
+import { LoadingIndicator } from '../loading-indicator';
+import SubmitButton from '../submit-button';
 import { changeJobStatus } from './actions';
 import { CompanyEditor, JobEditor } from './editors';
 import ImportForm from './import-form';
@@ -44,6 +47,17 @@ export default async function AdminPage({ searchParams }: PageProps<'/admin'>) {
     );
   }
 
+  return (
+    <Suspense fallback={<section className="container simple-page"><h1>Panel admin</h1><LoadingIndicator label="Memuat panel admin…" cards /></section>}>
+      <AdminContent access={access} searchParams={searchParams} />
+    </Suspense>
+  );
+}
+
+async function AdminContent({ access, searchParams }: {
+  access: Extract<Awaited<ReturnType<typeof getAdminAccess>>, { status: 'allowed' }>;
+  searchParams: PageProps<'/admin'>['searchParams'];
+}) {
   const query = await searchParams;
   const [companiesResult, jobsResult, photosResult] = await Promise.all([
     access.supabase.from('companies').select('*').order('name'),
@@ -111,7 +125,8 @@ export default async function AdminPage({ searchParams }: PageProps<'/admin'>) {
                 <div className="admin-actions">
                   <a className="text-link" href={`/foto-situs/${photo.id}?pratinjau=1`} target="_blank" rel="noreferrer">Pratinjau<span className="visually-hidden"> {photo.alt_text} (tab baru)</span></a>
                   <form action={changePhotoVisibility.bind(null, photo.id, !photo.is_published)}>
-                    <button className="button button-outline" type="submit">{photo.is_published ? 'Sembunyikan' : 'Tayangkan'}<span className="visually-hidden"> {photo.alt_text}</span></button>
+                    <SubmitButton outline label={<>{photo.is_published ? 'Sembunyikan' : 'Tayangkan'}<span className="visually-hidden"> {photo.alt_text}</span></>}
+                      pendingLabel={photo.is_published ? 'Menyembunyikan foto…' : 'Menayangkan foto…'} />
                   </form>
                 </div>
               </li>
@@ -139,14 +154,14 @@ export default async function AdminPage({ searchParams }: PageProps<'/admin'>) {
                     <form className="admin-publish" action={changeJobStatus.bind(null, job.id, 'published')}>
                       <a className="text-link" href={job.source_url} target="_blank" rel="noreferrer">Periksa sumber <span aria-hidden="true">↗</span></a>
                       <label className="admin-checkbox"><input name="source_reviewed" type="checkbox" required /> Sumber sesuai dan lowongan aktif</label>
-                      <button className="button" type="submit">Terbitkan</button>
+                      <SubmitButton label="Terbitkan" pendingLabel="Menerbitkan lowongan…" />
                     </form>
                   )}
                   {job.status === 'published' && (
-                    <form action={changeJobStatus.bind(null, job.id, 'closed')}><button className="button button-outline" type="submit">Tutup</button></form>
+                    <form action={changeJobStatus.bind(null, job.id, 'closed')}><SubmitButton outline label="Tutup" pendingLabel="Menutup lowongan…" /></form>
                   )}
                   {(job.status === 'draft' || job.status === 'closed') && (
-                    <form action={changeJobStatus.bind(null, job.id, 'archived')}><button className="button button-outline" type="submit">Arsipkan</button></form>
+                    <form action={changeJobStatus.bind(null, job.id, 'archived')}><SubmitButton outline label="Arsipkan" pendingLabel="Mengarsipkan lowongan…" /></form>
                   )}
                 </div>
               </li>
