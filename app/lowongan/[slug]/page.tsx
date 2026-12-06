@@ -1,10 +1,15 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { signInHref } from '@/lib/account-navigation';
 import { formatDeadline, getJob, isPastDeadline } from '@/lib/catalog';
+import { getAccount } from '@/lib/supabase/account';
+import SubmitButton from '../../submit-button';
+import { removeSavedJob, saveJob } from '../../tersimpan/actions';
+import SavedFeedback from '../../tersimpan/feedback';
 
-export default async function JobDetailPage({ params }: PageProps<'/lowongan/[slug]'>) {
+export default async function JobDetailPage({ params, searchParams }: PageProps<'/lowongan/[slug]'>) {
   const { slug } = await params;
-  const { data: job, unavailable } = await getJob(slug);
+  const [{ data: job, unavailable }, account, { simpanan }] = await Promise.all([getJob(slug), getAccount(), searchParams]);
 
   if (unavailable) {
     return (
@@ -20,6 +25,8 @@ export default async function JobDetailPage({ params }: PageProps<'/lowongan/[sl
   const closed = job.status === 'closed' || isPastDeadline(job.closes_at);
   const summary = [job.location, job.category, job.work_type].filter(Boolean).join(' · ');
   const source = URL.canParse(job.source_url) ? new URL(job.source_url) : null;
+  const saved = account && await account.supabase.from('saved_jobs').select('job_id')
+    .eq('user_id', account.userId).eq('job_id', job.id).maybeSingle();
 
   return (
     <article className="container simple-page">
@@ -49,6 +56,15 @@ export default async function JobDetailPage({ params }: PageProps<'/lowongan/[sl
           {closed ? <p className="job-status">Ditutup</p> : source?.protocol === 'https:' && (
             <a className="button" href={source.href}>Lamar di situs sumber <span aria-hidden="true">↗</span></a>
           )}
+          <div className="job-account-actions">
+            {saved?.error ? <p role="status">Status simpanan belum bisa dimuat.</p> : saved?.data ? (
+              <form action={removeSavedJob.bind(null, job.id, slug)}><SubmitButton outline label="Hapus simpanan" /></form>
+            ) : !closed && (account ? (
+              <form action={saveJob.bind(null, slug)}><SubmitButton outline label="Simpan lowongan" /></form>
+            ) : <Link className="button button-outline" href={signInHref(`/lowongan/${slug}`)}>Masuk untuk menyimpan</Link>)}
+            {!closed && <Link className="text-link" href="/berkas-lamaran">Siapkan berkas</Link>}
+          </div>
+          <SavedFeedback status={simpanan} />
         </aside>
       </div>
     </article>

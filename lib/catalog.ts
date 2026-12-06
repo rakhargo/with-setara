@@ -40,7 +40,7 @@ export async function getJob(slug: string) {
   if (!client) return { data: null, unavailable: true };
 
   const { data, error } = await client.from('jobs')
-    .select('title,location,category,work_type,description,requirements,salary,accessibility_features,disability_types,source_name,source_url,closes_at,status,companies!inner(name,slug)')
+    .select('id,title,location,category,work_type,description,requirements,salary,accessibility_features,disability_types,source_name,source_url,closes_at,status,companies!inner(name,slug)')
     .eq('slug', slug)
     .maybeSingle();
   return { data, unavailable: Boolean(error) };

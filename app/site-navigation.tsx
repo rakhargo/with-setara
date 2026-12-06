@@ -10,7 +10,7 @@ const items = [
   { href: '/masuk', label: 'Masuk' },
 ];
 
-export default function SiteNavigation() {
+export default function SiteNavigation({ signedIn = false }: { signedIn?: boolean }) {
   const pathname = usePathname();
 
   return (
@@ -23,7 +23,7 @@ export default function SiteNavigation() {
               className={href === '/masuk' ? 'sign-in' : undefined}
               href={href}
             >
-              {label}
+              {href === '/masuk' && signedIn ? 'Akun' : label}
             </Link>
           </li>
         ))}

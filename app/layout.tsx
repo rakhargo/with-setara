@@ -7,6 +7,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
+import { getAccount } from '@/lib/supabase/account';
 import SiteNavigation from './site-navigation';
 
 export const metadata: Metadata = {
@@ -15,7 +16,8 @@ export const metadata: Metadata = {
   icons: { icon: { url: '/setara-logo.jpeg', type: 'image/jpeg' } },
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  const account = await getAccount();
   return (
     <html lang="id">
       <body>
@@ -26,7 +28,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               <Image src="/setara-logo.jpeg" alt="" width={1408} height={768} sizes="76px" />
               <span>with.setara</span>
             </Link>
-            <SiteNavigation />
+            <SiteNavigation signedIn={Boolean(account)} />
           </div>
         </header>
         <main id="konten-utama" tabIndex={-1}>{children}</main>
