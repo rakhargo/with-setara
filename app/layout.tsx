@@ -13,7 +13,6 @@ import SiteNavigation from './site-navigation';
 export const metadata: Metadata = {
   title: { default: 'SETARA', template: '%s | SETARA' },
   description: 'Cari lowongan kerja inklusif untuk penyandang disabilitas.',
-  icons: { icon: { url: '/setara-logo.jpeg', type: 'image/jpeg' } },
 };
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
@@ -24,9 +23,9 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <a className="skip-link" href="#konten-utama">Lewati ke konten utama</a>
         <header className="site-header">
           <div className="container header-content">
-            <Link className="brand" href="/" aria-label="with.setara, Beranda">
-              <Image src="/setara-logo.jpeg" alt="" width={1408} height={768} sizes="76px" />
-              <span>with.setara</span>
+            <Link className="brand" href="/" aria-label="SETARA, Beranda">
+              <Image src="/setara-mark.png" alt="" width={44} height={44} unoptimized />
+              <span>SETARA</span>
             </Link>
             <SiteNavigation signedIn={Boolean(account)} />
           </div>
