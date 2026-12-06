@@ -34,7 +34,7 @@ export async function getActiveJobs(search: Search = initialSearch, limit = page
     filter_disability: search.disabilitas,
     filter_company: company,
   }, { get: true, count: 'exact' })
-    .select('id,slug,title,location,work_type,closes_at,company_slug,company_name,published_at')
+    .select('id,slug,title,location,category,work_type,closes_at,company_slug,company_name,published_at')
     .order('published_at', { ascending: false })
     .order('id')
     .range(offset, offset + limit - 1);
@@ -47,7 +47,7 @@ export async function getJob(slug: string) {
   if (!client) return { data: null, unavailable: true };
 
   const { data, error } = await client.from('jobs')
-    .select('id,title,location,category,work_type,description,requirements,salary,accessibility_features,disability_types,source_name,source_url,closes_at,status,companies!inner(name,slug)')
+    .select('id,title,location,category,work_type,description,requirements,salary,accessibility_features,disability_types,source_name,source_url,source_checked_at,closes_at,status,companies!inner(name,slug)')
     .eq('slug', slug)
     .maybeSingle();
   return { data, unavailable: Boolean(error) };

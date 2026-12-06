@@ -5,6 +5,7 @@ import { Suspense } from 'react';
 import { getCatalogFilters, getCompanies } from '@/lib/catalog';
 import { companyFilters, readSearch, searchHref } from '@/lib/catalog-search';
 import { CatalogPagination, CatalogSearchForm } from '../catalog-controls';
+import { CatalogIcon, CompanyMark } from '../catalog-visuals';
 import { LoadingIndicator } from '../loading-indicator';
 
 export const metadata: Metadata = { title: 'Perusahaan' };
@@ -44,11 +45,18 @@ async function Results({ search, results, filters }: {
           <h2 id="hasil-perusahaan">{count} perusahaan ditemukan</h2>
           <ul className="catalog-grid">
             {companies.map((company) => (
-              <li className="catalog-card" key={company.slug}>
-                <h3><Link href={`/perusahaan/${company.slug}`}>{company.name}</Link></h3>
-                {(company.sector || company.location) && <p>{[company.sector, company.location].filter(Boolean).join(' · ')}</p>}
+              <li className="catalog-card directory-card company-card" key={company.slug}>
+                <div className="directory-card-company">
+                  <CompanyMark name={company.name} />
+                  {company.is_verified_partner && <span className="catalog-tag catalog-tag-success"><CatalogIcon name="check" />Mitra SETARA</span>}
+                </div>
+                <h3><Link className="directory-title-link" href={`/perusahaan/${company.slug}`}>{company.name}</Link></h3>
+                {company.location && <p className="directory-meta"><CatalogIcon name="place" />{company.location}</p>}
                 {company.description && <p>{company.description}</p>}
-                {company.is_verified_partner && <p className="catalog-company">Mitra SETARA</p>}
+                <div className="directory-card-footer">
+                  {company.sector && <p className="directory-meta"><CatalogIcon name="work" />{company.sector}</p>}
+                  <span className="directory-card-arrow"><CatalogIcon name="arrow" /></span>
+                </div>
               </li>
             ))}
           </ul>

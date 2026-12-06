@@ -4,6 +4,7 @@ import { Suspense } from 'react';
 import { getActiveJobs, getCompany } from '@/lib/catalog';
 import { pageSize, readSearch } from '@/lib/catalog-search';
 import { CatalogPagination } from '../../catalog-controls';
+import { CatalogIcon, CompanyMark } from '../../catalog-visuals';
 import { LoadingIndicator } from '../../loading-indicator';
 import JobList from '../../lowongan/job-list';
 
@@ -26,17 +27,23 @@ export default async function CompanyDetailPage({ params, searchParams }: PagePr
   if (!company) notFound();
   if (search.page > 1 && (await results).outOfRange) redirect(path);
 
-  const summary = [company.sector, company.location].filter(Boolean).join(' · ');
   const website = company.website_url && URL.canParse(company.website_url) ? new URL(company.website_url) : null;
 
   return (
-    <article className="container simple-page">
-      <Link className="text-link" href="/perusahaan">Kembali ke direktori</Link>
-      <h1>{company.name}</h1>
-      {company.is_verified_partner && <p className="catalog-company">Mitra SETARA</p>}
-      {summary && <p>{summary}</p>}
-      {company.description && <p className="company-description">{company.description}</p>}
-      {website?.protocol === 'https:' && <a className="text-link" href={website.href}>Buka situs perusahaan <span aria-hidden="true">↗</span></a>}
+    <article className="container simple-page catalog-detail">
+      <Link className="text-link catalog-back" href="/perusahaan"><CatalogIcon name="back" />Kembali ke direktori</Link>
+      <header className="catalog-detail-hero company-detail-hero">
+        <div className="catalog-detail-identity"><CompanyMark name={company.name} /><h1>{company.name}</h1></div>
+        {(company.sector || company.location || company.is_verified_partner) && (
+          <div className="catalog-tags">
+            {company.is_verified_partner && <span className="catalog-tag catalog-tag-success"><CatalogIcon name="check" />Mitra SETARA</span>}
+            {company.sector && <span className="catalog-tag"><CatalogIcon name="work" />{company.sector}</span>}
+            {company.location && <span className="catalog-tag"><CatalogIcon name="place" />{company.location}</span>}
+          </div>
+        )}
+        {company.description && <p className="company-description">{company.description}</p>}
+        {website?.protocol === 'https:' && <a className="text-link catalog-back" href={website.href}>Buka situs perusahaan <CatalogIcon name="external" /></a>}
+      </header>
       <section className="catalog-section" aria-labelledby="lowongan-perusahaan">
         <h2 id="lowongan-perusahaan">Lowongan aktif</h2>
         <Suspense fallback={<LoadingIndicator label="Memuat lowongan perusahaan…" cards />}>
