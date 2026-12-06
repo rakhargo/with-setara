@@ -96,9 +96,18 @@ export async function getCatalogFilters(catalog: 'jobs' | 'companies'): Promise<
 }
 
 export function formatDeadline(value: string) {
+  const date = new Date(value);
+  const timeZone = 'Asia/Jakarta';
+  const clock = new Intl.DateTimeFormat('en-GB', {
+    timeZone, hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23',
+  }).format(date);
+  // End-of-day cutoffs represent source announcements that only specify a date.
+  if (clock === '23:59:59') {
+    return new Intl.DateTimeFormat('id-ID', { dateStyle: 'long', timeZone }).format(date);
+  }
   return `${new Intl.DateTimeFormat('id-ID', {
-    dateStyle: 'long', timeStyle: 'short', timeZone: 'Asia/Jakarta',
-  }).format(new Date(value))} WIB`;
+    dateStyle: 'long', timeStyle: 'short', timeZone,
+  }).format(date)} WIB`;
 }
 
 export function isPastDeadline(value: string | null) {

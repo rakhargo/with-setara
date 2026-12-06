@@ -44,4 +44,4 @@ Di **Foto situs**, unggah JPG, PNG, atau WebP hingga 3 MiB, tulis deskripsi foto
 
 Masuk dengan Google untuk menyimpan lowongan aktif dan membuka daftar **Lowongan tersimpan** dari halaman akun. Di **Berkas lamaran**, unggah PDF hingga 6 MiB, lalu unduh atau hapus berkas dari akun pemiliknya. Gunakan akun yang sama untuk mengakses simpanan dari perangkat lain. Untuk melamar, unduh PDF dan lampirkan di formulir situs sumber.
 
-Lihat [PRD](docs/PRD.md) dan [iterasi development](plans/setara-development-iterations.md) untuk cakupan proyek.
+Lihat [PRD](docs/PRD.md), [iterasi development](plans/setara-development-iterations.md), dan [panduan deploy demo](docs/DEPLOY.md).
